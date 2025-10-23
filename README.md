@@ -1,8 +1,8 @@
-# Zola
+# Zulu.Chat
 
-[zola.chat](https://zola.chat)
+[zulu.chat](https://zulu.chat)
 
-**Zola** is the open-source chat interface for all your models.
+**Zulu.Chat** is a specialized AI platform for creative professionals, focusing on photography, videography, sound design, and visual arts.
 
 ![zola cover](./public/cover_zola.jpg)
 
@@ -23,8 +23,8 @@
 ### Option 1: With OpenAI (Cloud)
 
 ```bash
-git clone https://github.com/ibelick/zola.git
-cd zola
+git clone https://github.com/angga13142/zulu.chat.git
+cd zulu.chat
 npm install
 echo "OPENAI_API_KEY=your-key" > .env.local
 npm run dev
