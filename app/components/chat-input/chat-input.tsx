@@ -8,8 +8,17 @@ import {
   PromptInputTextarea,
 } from "@/components/prompt-kit/prompt-input"
 import { Button } from "@/components/ui/button"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import {
+  FaceProtectionPanel,
+  FaceProtectionSettings,
+} from "@/lib/face-protection/ui"
 import { getModelInfo } from "@/lib/models"
-import { ArrowUp, Square } from "lucide-react"
+import { ArrowUp, Shield, Square } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import { PromptSystem } from "../suggestions/prompt-system"
 import { ButtonFileUpload } from "./button-file-upload"
@@ -35,6 +44,9 @@ type ChatInputProps = {
   setEnableSearch: (enabled: boolean) => void
   enableSearch: boolean
   quotedText?: { text: string; messageId: string } | null
+  faceProtectionSettings?: FaceProtectionSettings
+  onFaceProtectionChange?: (settings: FaceProtectionSettings) => void
+  isProcessingFaces?: boolean
 }
 
 export function ChatInput({
@@ -55,9 +67,17 @@ export function ChatInput({
   setEnableSearch,
   enableSearch,
   quotedText,
+  faceProtectionSettings,
+  onFaceProtectionChange,
+  isProcessingFaces,
 }: ChatInputProps) {
   const selectModelConfig = getModelInfo(selectedModel)
   const hasSearchSupport = Boolean(selectModelConfig?.webSearch)
+  const hasVisionSupport = Boolean(selectModelConfig?.vision)
+  const hasImageFiles = useMemo(
+    () => files.some((file) => file.type.startsWith("image/")),
+    [files]
+  )
   const isOnlyWhitespace = (text: string) => !/[^\s]/.test(text)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
@@ -193,6 +213,41 @@ export function ChatInput({
                 isUserAuthenticated={isUserAuthenticated}
                 model={selectedModel}
               />
+              {hasImageFiles && hasVisionSupport && onFaceProtectionChange && (
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="border-border dark:bg-secondary size-9 rounded-full border bg-transparent"
+                      type="button"
+                      aria-label="Face Protection"
+                    >
+                      <Shield
+                        className={
+                          faceProtectionSettings?.enabled
+                            ? "text-primary size-4"
+                            : "size-4"
+                        }
+                      />
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-80 p-0" align="start">
+                    <FaceProtectionPanel
+                      settings={
+                        faceProtectionSettings || {
+                          enabled: false,
+                          blurType: "gaussian",
+                          strength: 5,
+                          autoDetect: true,
+                        }
+                      }
+                      onSettingsChange={onFaceProtectionChange}
+                      isProcessing={isProcessingFaces}
+                    />
+                  </PopoverContent>
+                </Popover>
+              )}
               <ModelSelector
                 selectedModelId={selectedModel}
                 setSelectedModelId={onSelectModel}

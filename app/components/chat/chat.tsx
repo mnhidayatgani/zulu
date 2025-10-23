@@ -58,6 +58,9 @@ export function Chat() {
     cleanupOptimisticAttachments,
     handleFileUpload,
     handleFileRemove,
+    faceProtectionSettings,
+    setFaceProtectionSettings,
+    isProcessingFaces,
   } = useFileUpload()
 
   // Model selection
@@ -175,6 +178,9 @@ export function Chat() {
       setEnableSearch,
       enableSearch,
       quotedText,
+      faceProtectionSettings,
+      onFaceProtectionChange: setFaceProtectionSettings,
+      isProcessingFaces,
     }),
     [
       input,
@@ -196,6 +202,9 @@ export function Chat() {
       setEnableSearch,
       enableSearch,
       quotedText,
+      faceProtectionSettings,
+      setFaceProtectionSettings,
+      isProcessingFaces,
     ]
   )
 
