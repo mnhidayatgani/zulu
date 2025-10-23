@@ -3,14 +3,14 @@
 import { cn } from "@/lib/utils"
 import type { ToolInvocationUIPart } from "@ai-sdk/ui-utils"
 import {
-  CaretDown,
+  ChevronDown,
   CheckCircle,
   Code,
   Link,
-  Nut,
-  Spinner,
+  Settings,
+  Loader2,
   Wrench,
-} from "@phosphor-icons/react"
+} from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 import { useMemo, useState } from "react"
 
@@ -74,13 +74,13 @@ export function ToolInvocation({
           className="hover:bg-accent flex w-full flex-row items-center rounded-t-md px-3 py-2 transition-colors"
         >
           <div className="flex flex-1 flex-row items-center gap-2 text-left text-base">
-            <Nut className="text-muted-foreground size-4" />
+            <Settings className="text-muted-foreground size-4" />
             <span className="text-sm">Tools executed</span>
             <div className="bg-secondary text-secondary-foreground rounded-full px-1.5 py-0.5 font-mono text-xs">
               {uniqueToolIds.length}
             </div>
           </div>
-          <CaretDown
+          <ChevronDown
             className={cn(
               "h-4 w-4 transition-transform",
               isExpanded ? "rotate-180 transform" : ""
@@ -394,7 +394,7 @@ function SingleToolCard({
                 key="loading"
               >
                 <div className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-xs text-blue-700 dark:border-blue-800 dark:bg-blue-950/30 dark:text-blue-400">
-                  <Spinner className="mr-1 h-3 w-3 animate-spin" />
+                  <Loader2 className="mr-1 h-3 w-3 animate-spin" />
                   Running
                 </div>
               </motion.div>
@@ -414,7 +414,7 @@ function SingleToolCard({
             )}
           </AnimatePresence>
         </div>
-        <CaretDown
+        <ChevronDown
           className={cn(
             "h-4 w-4 transition-transform",
             isExpanded ? "rotate-180 transform" : ""

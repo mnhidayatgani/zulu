@@ -5,14 +5,7 @@ import { DrawerClose } from "@/components/ui/drawer"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { isSupabaseEnabled } from "@/lib/supabase/config"
 import { cn, isDev } from "@/lib/utils"
-import {
-  CubeIcon,
-  GearSixIcon,
-  KeyIcon,
-  PaintBrushIcon,
-  PlugsConnectedIcon,
-  XIcon,
-} from "@phosphor-icons/react"
+import { Box, Key, Paintbrush, Plug, Settings, XIcon } from "lucide-react"
 import { useState } from "react"
 import { ByokSection } from "./apikeys/byok-section"
 import { InteractionPreferences } from "./appearance/interaction-preferences"
@@ -31,9 +24,7 @@ type SettingsContentProps = {
 
 type TabType = "general" | "appearance" | "models" | "connections"
 
-export function SettingsContent({
-  isDrawer = false,
-}: SettingsContentProps) {
+export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
   const [activeTab, setActiveTab] = useState<TabType>("general")
 
   return (
@@ -71,35 +62,35 @@ export function SettingsContent({
                   value="general"
                   className="ml-6 flex shrink-0 items-center gap-2"
                 >
-                  <GearSixIcon className="size-4" />
+                  <Settings className="size-4" />
                   <span>General</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="appearance"
                   className="flex shrink-0 items-center gap-2"
                 >
-                  <PaintBrushIcon className="size-4" />
+                  <Paintbrush className="size-4" />
                   <span>Appearance</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="apikeys"
                   className="flex shrink-0 items-center gap-2"
                 >
-                  <KeyIcon className="size-4" />
+                  <Key className="size-4" />
                   <span>API Keys</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="models"
                   className="flex shrink-0 items-center gap-2"
                 >
-                  <CubeIcon className="size-4" />
+                  <Box className="size-4" />
                   <span>Models</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="connections"
                   className="flex shrink-0 items-center gap-2"
                 >
-                  <PlugsConnectedIcon className="size-4" />
+                  <Plug className="size-4" />
                   <span>Connections</span>
                 </TabsTrigger>
               </TabsList>
@@ -146,7 +137,7 @@ export function SettingsContent({
                   className="w-full justify-start rounded-md px-3 py-2 text-left"
                 >
                   <div className="flex items-center gap-2">
-                    <GearSixIcon className="size-4" />
+                    <Settings className="size-4" />
                     <span>General</span>
                   </div>
                 </TabsTrigger>
@@ -156,7 +147,7 @@ export function SettingsContent({
                   className="w-full justify-start rounded-md px-3 py-2 text-left"
                 >
                   <div className="flex items-center gap-2">
-                    <PaintBrushIcon className="size-4" />
+                    <Paintbrush className="size-4" />
                     <span>Appearance</span>
                   </div>
                 </TabsTrigger>
@@ -166,7 +157,7 @@ export function SettingsContent({
                   className="w-full justify-start rounded-md px-3 py-2 text-left"
                 >
                   <div className="flex items-center gap-2">
-                    <KeyIcon className="size-4" />
+                    <Key className="size-4" />
                     <span>API Keys</span>
                   </div>
                 </TabsTrigger>
@@ -175,7 +166,7 @@ export function SettingsContent({
                   className="w-full justify-start rounded-md px-3 py-2 text-left"
                 >
                   <div className="flex items-center gap-2">
-                    <CubeIcon className="size-4" />
+                    <Box className="size-4" />
                     <span>Models</span>
                   </div>
                 </TabsTrigger>
@@ -184,7 +175,7 @@ export function SettingsContent({
                   className="w-full justify-start rounded-md px-3 py-2 text-left"
                 >
                   <div className="flex items-center gap-2">
-                    <PlugsConnectedIcon className="size-4" />
+                    <Plug className="size-4" />
                     <span>Connections</span>
                   </div>
                 </TabsTrigger>

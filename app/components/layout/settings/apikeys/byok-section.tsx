@@ -24,7 +24,7 @@ import { toast } from "@/components/ui/toast"
 import { fetchClient } from "@/lib/fetch"
 import { useModel } from "@/lib/model-store/provider"
 import { cn } from "@/lib/utils"
-import { KeyIcon, PlusIcon } from "@phosphor-icons/react"
+import { Key, Plus } from "lucide-react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Loader2, Trash2 } from "lucide-react"
 import { useState } from "react"
@@ -247,7 +247,7 @@ export function ByokSection() {
           >
             {userKeyStatus[provider.id] && (
               <span className="bg-secondary absolute top-1 right-1 rounded-sm border-[1px] p-1">
-                <KeyIcon className="text-secondary-foreground size-3.5" />
+                <Key className="text-secondary-foreground size-3.5" />
               </span>
             )}
             <provider.icon className="size-4" />
@@ -263,7 +263,7 @@ export function ByokSection() {
             "border-primary border-dashed"
           )}
         >
-          <PlusIcon className="size-4" />
+          <Plus className="size-4" />
         </button>
       </div>
 

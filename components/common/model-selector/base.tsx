@@ -31,10 +31,10 @@ import { PROVIDERS } from "@/lib/providers"
 import { useUserPreferences } from "@/lib/user-preference-store/provider"
 import { cn } from "@/lib/utils"
 import {
-  CaretDownIcon,
-  MagnifyingGlassIcon,
+  ChevronDown,
+  Search,
   StarIcon,
-} from "@phosphor-icons/react"
+} from "lucide-react"
 import { useRef, useState } from "react"
 import { ProModelDialog } from "./pro-dialog"
 import { SubMenu } from "./sub-menu"
@@ -144,7 +144,7 @@ export function ModelSelector({
         {currentProvider?.icon && <currentProvider.icon className="size-5" />}
         <span>{currentModel?.name || "Select model"}</span>
       </div>
-      <CaretDownIcon className="size-4 opacity-50" />
+      <ChevronDown className="size-4 opacity-50" />
     </Button>
   )
 
@@ -174,7 +174,7 @@ export function ModelSelector({
                   <currentProvider.icon className="size-5" />
                 )}
                 {currentModel?.name}
-                <CaretDownIcon className="size-4" />
+                <ChevronDown className="size-4" />
               </Button>
             </PopoverTrigger>
           </TooltipTrigger>
@@ -201,7 +201,7 @@ export function ModelSelector({
             </DrawerHeader>
             <div className="px-4 pb-2">
               <div className="relative">
-                <MagnifyingGlassIcon className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
                 <Input
                   ref={searchInputRef}
                   placeholder="Search models..."
@@ -276,7 +276,7 @@ export function ModelSelector({
           >
             <div className="bg-background sticky top-0 z-10 rounded-t-md border-b px-0 pt-0 pb-0">
               <div className="relative">
-                <MagnifyingGlassIcon className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
                 <Input
                   ref={searchInputRef}
                   placeholder="Search models..."

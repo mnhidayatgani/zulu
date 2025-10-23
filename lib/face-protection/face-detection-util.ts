@@ -61,21 +61,31 @@ export class FaceDetectionUtil {
     tensor.dispose()
 
     // Convert detections to FaceData format
-    return faces.map((face, index) => ({
-      boundingBox: {
-        x: face.box.xMin,
-        y: face.box.yMin,
-        width: face.box.width,
-        height: face.box.height,
-      },
-      landmarks:
-        landmarks[index]?.keypoints.map((point) => ({
+    return faces.map((face, index) => {
+      const detectedLandmarks = landmarks[index]?.keypoints ?? []
+      const scores = detectedLandmarks
+        .map((point) => point.score)
+        .filter((value): value is number => typeof value === "number")
+      const confidence =
+        scores.length > 0
+          ? scores.reduce((sum, value) => sum + value, 0) / scores.length
+          : 1
+
+      return {
+        boundingBox: {
+          x: face.box.xMin,
+          y: face.box.yMin,
+          width: face.box.width,
+          height: face.box.height,
+        },
+        landmarks: detectedLandmarks.map((point) => ({
           x: point.x,
           y: point.y,
-          type: this.getLandmarkType(point.name),
-        })) || [],
-      confidence: face.score,
-    }))
+          type: this.getLandmarkType(point.name ?? ""),
+        })),
+        confidence,
+      }
+    })
   }
 
   private async bufferToImage(buffer: Buffer): Promise<ImageData> {

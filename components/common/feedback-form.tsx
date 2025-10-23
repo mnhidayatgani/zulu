@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { createClient } from "@/lib/supabase/client"
 import { isSupabaseEnabled } from "@/lib/supabase/config"
-import { CaretLeft, SealCheck, Spinner } from "@phosphor-icons/react"
+import { ChevronLeft, BadgeCheck, Loader2 } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useState } from "react"
 
@@ -101,7 +101,7 @@ export function FeedbackForm({ authUserId, onClose }: FeedbackFormProps) {
             transition={TRANSITION_CONTENT}
           >
             <div className="rounded-full bg-green-500/10 p-1">
-              <SealCheck className="size-6 text-green-500" />
+              <BadgeCheck className="size-6 text-green-500" />
             </div>
             <p className="text-foreground mt-3 mb-1 text-center text-sm font-medium">
               Thank you for your time!
@@ -154,7 +154,7 @@ export function FeedbackForm({ authUserId, onClose }: FeedbackFormProps) {
                 disabled={status === "submitting"}
                 className="rounded-lg"
               >
-                <CaretLeft size={16} className="text-foreground" />
+                <ChevronLeft size={16} className="text-foreground" />
               </Button>
               <Button
                 type="submit"
@@ -174,7 +174,7 @@ export function FeedbackForm({ authUserId, onClose }: FeedbackFormProps) {
                       transition={TRANSITION_CONTENT}
                       className="inline-flex items-center gap-2"
                     >
-                      <Spinner className="size-4 animate-spin" />
+                      <Loader2 className="size-4 animate-spin" />
                       Sending...
                     </motion.span>
                   ) : (

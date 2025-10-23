@@ -10,7 +10,7 @@ export class ImageEnhancementUtil {
    */
   public static async enhanceLighting(
     imageBuffer: Buffer,
-    faceData: FaceData,
+    _faceData: FaceData,
     options: {
       brightness?: number // -1 to 1
       contrast?: number // -1 to 1
@@ -24,24 +24,22 @@ export class ImageEnhancementUtil {
     const safeContrast = Math.max(-1, Math.min(1, contrast))
     const safeExposure = Math.max(-1, Math.min(1, exposure))
 
-    // Convert adjustments to sharp parameters
-    const brightnessValue = Math.round((safeBrightness + 1) * 100)
-    const contrastValue = Math.round((safeContrast + 1) * 100)
-    const exposureValue = Math.round(safeExposure * 2)
+    const brightnessFactor = 1 + safeBrightness * 0.35
+    const contrastFactor = 1 + safeContrast * 0.35
+    const gammaValue =
+      safeExposure >= 0
+        ? Math.max(0.6, 1 - safeExposure * 0.3)
+        : Math.min(1.4, 1 + Math.abs(safeExposure) * 0.3)
 
     try {
       // Process the image
       const enhanced = await sharp(imageBuffer)
         .modulate({
-          brightness: brightnessValue,
+          brightness: brightnessFactor,
           saturation: 1, // Keep saturation unchanged
         })
-        .gamma(
-          exposureValue > 0
-            ? 1 - exposureValue / 4
-            : 1 + Math.abs(exposureValue) / 4
-        )
-        .contrast(contrastValue)
+        .linear(contrastFactor, 0)
+        .gamma(gammaValue)
         .toBuffer()
 
       return enhanced
@@ -59,7 +57,7 @@ export class ImageEnhancementUtil {
    */
   public static async improveTexture(
     imageBuffer: Buffer,
-    faceData: FaceData,
+    _faceData: FaceData,
     options: {
       smoothing?: number // 0 to 1
       sharpness?: number // 0 to 1
@@ -106,7 +104,7 @@ export class ImageEnhancementUtil {
    */
   public static async beautifyFeatures(
     imageBuffer: Buffer,
-    faceData: FaceData,
+    _faceData: FaceData,
     options: {
       clarity?: number // 0 to 1
       vibrancy?: number // 0 to 1
@@ -164,19 +162,25 @@ export class ImageEnhancementUtil {
   ): Promise<boolean> {
     try {
       // Get image stats before and after
-      const [beforeStats, afterStats] = await Promise.all([
+      const stats = await Promise.all([
         sharp(beforeImage).stats(),
         sharp(afterImage).stats(),
       ])
+      const [beforeStats, afterStats] = stats
+      const beforeChannels = beforeStats.channels as Array<{ mean: number }>
+      const afterChannels = afterStats.channels as Array<{ mean: number }>
 
       // Calculate differences in various metrics
-      const channelDiffs = beforeStats.channels.map((channel, i) => {
-        const afterChannel = afterStats.channels[i]
+      const channelDiffs = beforeChannels.map((channel, index) => {
+        const afterChannel = afterChannels[index]
+        if (!afterChannel) {
+          return 0
+        }
         return Math.abs(channel.mean - afterChannel.mean) / 255
       })
 
       // Check if any channel has changed more than the threshold
-      const maxDiff = Math.max(...channelDiffs)
+      const maxDiff = channelDiffs.length ? Math.max(...channelDiffs) : 0
       return maxDiff <= threshold
     } catch (error) {
       console.error("Error validating enhancement:", error)

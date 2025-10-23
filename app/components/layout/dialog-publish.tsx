@@ -28,7 +28,7 @@ import { useChatSession } from "@/lib/chat-store/session/provider"
 import { APP_DOMAIN } from "@/lib/config"
 import { createClient } from "@/lib/supabase/client"
 import { isSupabaseEnabled } from "@/lib/supabase/config"
-import { Check, Copy, Globe, Spinner } from "@phosphor-icons/react"
+import { Check, Copy, Globe, Loader2 } from "lucide-react"
 import type React from "react"
 import { useState } from "react"
 
@@ -109,7 +109,7 @@ export function DialogPublish() {
             disabled={isLoading}
           >
             {isLoading ? (
-              <Spinner className="size-5 animate-spin" />
+              <Loader2 className="size-5 animate-spin" />
             ) : (
               <Globe className="size-5" />
             )}

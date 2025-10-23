@@ -32,11 +32,11 @@ import { PROVIDERS } from "@/lib/providers"
 import { useUserPreferences } from "@/lib/user-preference-store/provider"
 import { cn } from "@/lib/utils"
 import {
-  CaretDownIcon,
-  CheckIcon,
-  MagnifyingGlassIcon,
+  ChevronDown,
+  Check,
+  Search,
   StarIcon,
-} from "@phosphor-icons/react"
+} from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useRef, useState } from "react"
 import { ProModelDialog } from "../model-selector/pro-dialog"
@@ -293,7 +293,7 @@ export function MultiModelSelector({
           )}
         </AnimatePresence>
       </div>
-      <CaretDownIcon className="ml-2 size-4 flex-shrink-0 opacity-50" />
+      <ChevronDown className="ml-2 size-4 flex-shrink-0 opacity-50" />
     </Button>
   )
 
@@ -320,7 +320,7 @@ export function MultiModelSelector({
                 type="button"
               >
                 <span>Select models</span>
-                <CaretDownIcon className="size-4" />
+                <ChevronDown className="size-4" />
               </Button>
             </PopoverTrigger>
           </TooltipTrigger>
@@ -349,7 +349,7 @@ export function MultiModelSelector({
             </DrawerHeader>
             <div className="px-4 pb-2">
               <div className="relative">
-                <MagnifyingGlassIcon className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
                 <Input
                   ref={searchInputRef}
                   placeholder="Search models..."
@@ -427,7 +427,7 @@ export function MultiModelSelector({
           >
             <div className="bg-background sticky top-0 z-10 rounded-t-md border-b px-0 pt-0 pb-0">
               <div className="relative">
-                <MagnifyingGlassIcon className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
+                <Search className="text-muted-foreground absolute top-2.5 left-2.5 h-4 w-4" />
                 <Input
                   ref={searchInputRef}
                   placeholder="Search models..."
@@ -484,7 +484,7 @@ export function MultiModelSelector({
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        {isSelected && <CheckIcon className="size-4" />}
+                        {isSelected && <Check className="size-4" />}
                         {isLocked && (
                           <div className="border-input bg-accent text-muted-foreground flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 text-[10px] font-medium">
                             <span>Locked</span>

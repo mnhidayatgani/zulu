@@ -15,7 +15,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { useUser } from "@/lib/user-store/provider"
-import { GithubLogoIcon } from "@phosphor-icons/react"
+import { Github } from "lucide-react"
 import { useState } from "react"
 import { AppInfoTrigger } from "./app-info/app-info-trigger"
 import { FeedbackTrigger } from "./feedback/feedback-trigger"
@@ -91,7 +91,7 @@ export function UserMenu() {
             rel="noopener noreferrer"
             className="flex items-center gap-2"
           >
-            <GithubLogoIcon className="size-4" />
+            <Github className="size-4" />
             <span>GitHub</span>
           </a>
         </DropdownMenuItem>

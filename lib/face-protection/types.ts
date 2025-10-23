@@ -23,7 +23,16 @@ export enum FaceLandmarkType {
 }
 
 export interface EditOperation {
-  type: "enhance" | "modify" | "remove" | "add"
+  type:
+    | "enhance"
+    | "modify"
+    | "remove"
+    | "add"
+    | "swap"
+    | "resize"
+    | "crop"
+    | "distort"
+    | "warp"
   region: "face" | "background" | "global"
   parameters: Record<string, unknown>
 }

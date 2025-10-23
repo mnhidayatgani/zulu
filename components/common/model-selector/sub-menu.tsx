@@ -2,12 +2,12 @@ import { addUTM } from "@/app/components/chat/utils"
 import { ModelConfig } from "@/lib/models/types"
 import { PROVIDERS } from "@/lib/providers"
 import {
-  ArrowSquareOutIcon,
-  BrainIcon,
-  GlobeIcon,
-  ImageIcon,
+  ExternalLink,
+  Brain,
+  Globe,
+  Image,
   WrenchIcon,
-} from "@phosphor-icons/react"
+} from "lucide-react"
 
 type SubMenuProps = {
   hoveredModelData: ModelConfig
@@ -34,7 +34,7 @@ export function SubMenu({ hoveredModelData }: SubMenuProps) {
           <div className="mt-1 flex flex-wrap gap-2">
             {hoveredModelData.vision && (
               <div className="flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700 dark:bg-green-800 dark:text-green-100">
-                <ImageIcon className="size-3" />
+                <Image className="size-3" />
                 <span>Vision</span>
               </div>
             )}
@@ -48,14 +48,14 @@ export function SubMenu({ hoveredModelData }: SubMenuProps) {
 
             {hoveredModelData.reasoning && (
               <div className="flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-700 dark:bg-amber-800 dark:text-amber-100">
-                <BrainIcon className="size-3" />
+                <Brain className="size-3" />
                 <span>Reasoning</span>
               </div>
             )}
 
             {hoveredModelData.webSearch && (
               <div className="flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs text-blue-700 dark:bg-blue-800 dark:text-blue-100">
-                <GlobeIcon className="size-3" />
+                <Globe className="size-3" />
                 <span>Web Search</span>
               </div>
             )}
@@ -117,7 +117,7 @@ export function SubMenu({ hoveredModelData }: SubMenuProps) {
               className="flex items-center gap-0.5"
             >
               <span className="">API Docs</span>
-              <ArrowSquareOutIcon className="size-3" />
+              <ExternalLink className="size-3" />
             </a>
             <a
               href={addUTM(hoveredModelData.modelPage ?? "")}
@@ -126,7 +126,7 @@ export function SubMenu({ hoveredModelData }: SubMenuProps) {
               className="flex items-center gap-0.5"
             >
               <span className="">Model Page</span>
-              <ArrowSquareOutIcon className="size-3" />
+              <ExternalLink className="size-3" />
             </a>
           </div>
         </div>

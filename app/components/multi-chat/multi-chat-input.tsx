@@ -8,7 +8,7 @@ import {
   PromptInputTextarea,
 } from "@/components/prompt-kit/prompt-input"
 import { Button } from "@/components/ui/button"
-import { ArrowUp, Stop } from "@phosphor-icons/react"
+import { ArrowUp, Square } from "lucide-react"
 import React, { useCallback } from "react"
 
 type MultiChatInputProps = {
@@ -99,7 +99,7 @@ export function MultiChatInput({
               />
             </div>
             <PromptInputAction
-              tooltip={status === "streaming" ? "Stop" : "Send"}
+              tooltip={status === "streaming" ? "Square" : "Send"}
             >
               <Button
                 size="sm"
@@ -113,10 +113,10 @@ export function MultiChatInput({
                 }
                 type="button"
                 onClick={handleSend}
-                aria-label={status === "streaming" ? "Stop" : "Send message"}
+                aria-label={status === "streaming" ? "Square" : "Send message"}
               >
                 {status === "streaming" || anyLoading ? (
-                  <Stop className="size-4" />
+                  <Square className="size-4" />
                 ) : (
                   <ArrowUp className="size-4" />
                 )}

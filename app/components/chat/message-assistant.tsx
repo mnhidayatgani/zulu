@@ -7,7 +7,7 @@ import {
 import { useUserPreferences } from "@/lib/user-preference-store/provider"
 import { cn } from "@/lib/utils"
 import type { Message as MessageAISDK } from "@ai-sdk/react"
-import { ArrowClockwise, Check, Copy } from "@phosphor-icons/react"
+import { RotateCw, Check, Copy } from "lucide-react"
 import { useCallback, useRef } from "react"
 import { getSources } from "./get-sources"
 import { QuoteButton } from "./quote-button"
@@ -165,7 +165,7 @@ export function MessageAssistant({
                   onClick={onReload}
                   type="button"
                 >
-                  <ArrowClockwise className="size-4" />
+                  <RotateCw className="size-4" />
                 </button>
               </MessageAction>
             ) : null}

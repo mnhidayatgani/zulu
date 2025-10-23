@@ -1,12 +1,12 @@
 import {
-  BookOpenText,
+  BookOpen,
   Brain,
   Code,
   Lightbulb,
-  Notepad,
-  PaintBrush,
+  FileText,
+  Paintbrush,
   Sparkle,
-} from "@phosphor-icons/react/dist/ssr"
+} from "lucide-react"
 
 export const NON_AUTH_DAILY_MESSAGE_LIMIT = 5
 export const AUTH_DAILY_MESSAGE_LIMIT = 1000
@@ -40,7 +40,7 @@ export const SUGGESTIONS = [
       "Summarize World War II in 5 sentences",
       "Summarize the benefits of meditation",
     ],
-    icon: Notepad,
+    icon: FileText,
   },
   {
     label: "Code",
@@ -64,7 +64,7 @@ export const SUGGESTIONS = [
       "Design 5 great font pairings for a landing page",
       "Design better CTAs with useful tips",
     ],
-    icon: PaintBrush,
+    icon: Paintbrush,
   },
   {
     label: "Research",
@@ -76,7 +76,7 @@ export const SUGGESTIONS = [
       "Research best practices for password security",
       "Research the latest trends in renewable energy",
     ],
-    icon: BookOpenText,
+    icon: BookOpen,
   },
   {
     label: "Get inspired",

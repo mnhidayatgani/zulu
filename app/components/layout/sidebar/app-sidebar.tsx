@@ -12,12 +12,12 @@ import {
 } from "@/components/ui/sidebar"
 import { useChats } from "@/lib/chat-store/chats/provider"
 import {
-  ChatTeardropText,
-  GithubLogo,
-  MagnifyingGlass,
-  NotePencilIcon,
+  MessageSquare,
+  Github,
+  Search,
+  PenLine,
   X,
-} from "@phosphor-icons/react"
+} from "lucide-react"
 import { Pin } from "lucide-react"
 import { useParams, useRouter } from "next/navigation"
 import { useMemo } from "react"
@@ -69,7 +69,7 @@ export function AppSidebar() {
               onClick={() => router.push("/")}
             >
               <div className="flex items-center gap-2">
-                <NotePencilIcon size={20} />
+                <PenLine size={20} />
                 New Chat
               </div>
               <div className="text-muted-foreground ml-auto text-xs opacity-0 duration-150 group-hover/new-chat:opacity-100">
@@ -79,7 +79,7 @@ export function AppSidebar() {
             <HistoryTrigger
               hasSidebar={false}
               classNameTrigger="bg-transparent hover:bg-accent/80 hover:text-foreground text-primary relative inline-flex w-full items-center rounded-md px-2 py-2 text-sm transition-colors group/search"
-              icon={<MagnifyingGlass size={24} className="mr-2" />}
+              icon={<Search size={24} className="mr-2" />}
               label={
                 <div className="flex w-full items-center gap-2">
                   <span>Search</span>
@@ -118,7 +118,7 @@ export function AppSidebar() {
             </div>
           ) : (
             <div className="flex h-[calc(100vh-160px)] flex-col items-center justify-center">
-              <ChatTeardropText
+              <MessageSquare
                 size={24}
                 className="text-muted-foreground mb-1 opacity-40"
               />
@@ -138,7 +138,7 @@ export function AppSidebar() {
           aria-label="Star the repo on GitHub"
         >
           <div className="rounded-full border p-1">
-            <GithubLogo className="size-4" />
+            <Github className="size-4" />
           </div>
           <div className="flex flex-col">
             <div className="text-sidebar-foreground text-sm font-medium">

@@ -9,7 +9,7 @@ import {
 } from "@/components/prompt-kit/prompt-input"
 import { Button } from "@/components/ui/button"
 import { getModelInfo } from "@/lib/models"
-import { ArrowUpIcon, StopIcon } from "@phosphor-icons/react"
+import { ArrowUp, Square } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import { PromptSystem } from "../suggestions/prompt-system"
 import { ButtonFileUpload } from "./button-file-upload"
@@ -208,7 +208,7 @@ export function ChatInput({
               ) : null}
             </div>
             <PromptInputAction
-              tooltip={status === "streaming" ? "Stop" : "Send"}
+              tooltip={status === "streaming" ? "Square" : "Send"}
             >
               <Button
                 size="sm"
@@ -216,12 +216,12 @@ export function ChatInput({
                 disabled={!value || isSubmitting || isOnlyWhitespace(value)}
                 type="button"
                 onClick={handleSend}
-                aria-label={status === "streaming" ? "Stop" : "Send message"}
+                aria-label={status === "streaming" ? "Square" : "Send message"}
               >
                 {status === "streaming" ? (
-                  <StopIcon className="size-4" />
+                  <Square className="size-4" />
                 ) : (
-                  <ArrowUpIcon className="size-4" />
+                  <ArrowUp className="size-4" />
                 )}
               </Button>
             </PromptInputAction>

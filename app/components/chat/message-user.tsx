@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { Message as MessageType } from "@ai-sdk/react"
-import { Check, Copy, Trash } from "@phosphor-icons/react"
+import { Check, Copy, Trash2 } from "lucide-react"
 import Image from "next/image"
 import { useRef, useState } from "react"
 
@@ -203,7 +203,7 @@ export function MessageUser({
             onClick={() => setIsEditing(!isEditing)}
             type="button"
           >
-            <PencilSimple className="size-4" />
+            <Pencil className="size-4" />
           </button>
         </MessageAction> */}
         <MessageAction tooltip="Delete" side="bottom">
@@ -213,7 +213,7 @@ export function MessageUser({
             onClick={handleDelete}
             type="button"
           >
-            <Trash className="size-4" />
+            <Trash2 className="size-4" />
           </button>
         </MessageAction>
       </MessageActions>

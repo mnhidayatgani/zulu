@@ -5,11 +5,11 @@ import { ModelConfig } from "@/lib/models/types"
 import { PROVIDERS } from "@/lib/providers"
 import { useUserPreferences } from "@/lib/user-preference-store/provider"
 import {
-  DotsSixVerticalIcon,
-  MinusIcon,
-  PlusIcon,
+  GripVertical,
+  Minus,
+  Plus,
   StarIcon,
-} from "@phosphor-icons/react"
+} from "lucide-react"
 import { AnimatePresence, motion, Reorder } from "framer-motion"
 import { useMemo, useState } from "react"
 import { useFavoriteModels } from "./use-favorite-models"
@@ -144,7 +144,7 @@ export function ModelsSettings() {
                     <div className="border-border flex items-center gap-3 rounded-lg border bg-transparent p-3">
                       {/* Drag Handle */}
                       <div className="text-muted-foreground cursor-grab opacity-60 transition-opacity group-hover:opacity-100 active:cursor-grabbing">
-                        <DotsSixVerticalIcon className="size-4" />
+                        <GripVertical className="size-4" />
                       </div>
 
                       {/* Provider Icon */}
@@ -181,7 +181,7 @@ export function ModelsSettings() {
                             : "Remove from favorites"
                         }
                       >
-                        <MinusIcon className="size-4" />
+                        <Minus className="size-4" />
                       </button>
                     </div>
                   </Reorder.Item>
@@ -274,7 +274,7 @@ export function ModelsSettings() {
                             className="text-muted-foreground hover:text-foreground border-border rounded-md border p-1 transition-colors"
                             title="Add to favorites"
                           >
-                            <PlusIcon className="size-4" />
+                            <Plus className="size-4" />
                           </button>
                         </motion.div>
                       )

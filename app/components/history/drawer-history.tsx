@@ -11,11 +11,11 @@ import { useChats } from "@/lib/chat-store/chats/provider"
 import { Chats } from "@/lib/chat-store/types"
 import {
   Check,
-  MagnifyingGlass,
-  PencilSimple,
-  TrashSimple,
+  Search,
+  Pencil,
+  Trash2,
   X,
-} from "@phosphor-icons/react"
+} from "lucide-react"
 import { Pin, PinOff } from "lucide-react"
 import Link from "next/link"
 import { useParams } from "next/navigation"
@@ -254,7 +254,7 @@ export function DrawerHistory({
                     }}
                     type="button"
                   >
-                    <PencilSimple className="size-4" />
+                    <Pencil className="size-4" />
                   </Button>
                   <Button
                     size="icon"
@@ -266,7 +266,7 @@ export function DrawerHistory({
                     }}
                     type="button"
                   >
-                    <TrashSimple className="size-4" />
+                    <Trash2 className="size-4" />
                   </Button>
                 </div>
               </div>
@@ -309,7 +309,7 @@ export function DrawerHistory({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
-              <MagnifyingGlass className="absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 transform text-gray-400" />
+              <Search className="absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 transform text-gray-400" />
             </div>
           </div>
 

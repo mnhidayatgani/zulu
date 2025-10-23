@@ -11,6 +11,7 @@ All notable changes to Zulu.Chat will be documented in this file.
 ## [Unreleased]
 
 ### Phase 1: Core Infrastructure
+
 - ✅ Repository renamed to zulu.chat
 - ✅ Updated branding elements
 - ✅ Basic project architecture restructuring
