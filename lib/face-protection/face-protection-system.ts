@@ -1,9 +1,13 @@
+import { FaceDetectionUtil } from "./face-detection-util"
 import { EditOperation, FaceData, ValidationResult } from "./types"
 
 export class FaceProtectionSystem {
-  private async loadFaceDetectionModel() {
-    // TODO: Implement face detection model loading
-    throw new Error("Not implemented")
+  private faceDetectionUtil: FaceDetectionUtil | null = null
+
+  private async initializeFaceDetection() {
+    if (!this.faceDetectionUtil) {
+      this.faceDetectionUtil = await FaceDetectionUtil.getInstance()
+    }
   }
 
   private async validateEnhancementBoundaries(
