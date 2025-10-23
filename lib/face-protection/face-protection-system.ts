@@ -1,4 +1,5 @@
 import { FaceDetectionUtil } from "./face-detection-util"
+import { ImageEnhancementUtil } from "./image-enhancement-util"
 import { EditOperation, FaceData, ValidationResult } from "./types"
 
 export class FaceProtectionSystem {
@@ -35,24 +36,90 @@ export class FaceProtectionSystem {
     faceData: FaceData,
     image: Buffer
   ): Promise<Buffer> {
-    // TODO: Implement lighting enhancement
-    throw new Error("Not implemented")
+    // Enhance lighting with safe parameters
+    const enhanced = await ImageEnhancementUtil.enhanceLighting(
+      image,
+      faceData,
+      {
+        brightness: 0.2,
+        contrast: 0.3,
+        exposure: 0.1,
+      }
+    )
+
+    // Validate the enhancement
+    const isValid = await ImageEnhancementUtil.validateEnhancement(
+      image,
+      enhanced
+    )
+    if (!isValid) {
+      console.warn(
+        "Lighting enhancement exceeded safe bounds, returning original"
+      )
+      return image
+    }
+
+    return enhanced
   }
 
   public async improveTexture(
     faceData: FaceData,
     image: Buffer
   ): Promise<Buffer> {
-    // TODO: Implement texture improvement
-    throw new Error("Not implemented")
+    // Improve texture with conservative parameters
+    const enhanced = await ImageEnhancementUtil.improveTexture(
+      image,
+      faceData,
+      {
+        smoothing: 0.3,
+        sharpness: 0.2,
+        denoise: 0.4,
+      }
+    )
+
+    // Validate the enhancement
+    const isValid = await ImageEnhancementUtil.validateEnhancement(
+      image,
+      enhanced
+    )
+    if (!isValid) {
+      console.warn(
+        "Texture enhancement exceeded safe bounds, returning original"
+      )
+      return image
+    }
+
+    return enhanced
   }
 
   public async beautifyFeatures(
     faceData: FaceData,
     image: Buffer
   ): Promise<Buffer> {
-    // TODO: Implement feature beautification within safe boundaries
-    throw new Error("Not implemented")
+    // Beautify features with moderate parameters
+    const enhanced = await ImageEnhancementUtil.beautifyFeatures(
+      image,
+      faceData,
+      {
+        clarity: 0.3,
+        vibrancy: 0.2,
+        toneBalance: 0.4,
+      }
+    )
+
+    // Validate the enhancement
+    const isValid = await ImageEnhancementUtil.validateEnhancement(
+      image,
+      enhanced
+    )
+    if (!isValid) {
+      console.warn(
+        "Feature enhancement exceeded safe bounds, returning original"
+      )
+      return image
+    }
+
+    return enhanced
   }
 
   public async preventStructuralChanges(
