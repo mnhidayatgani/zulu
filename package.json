@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
-    "postinstall": "bash scripts/postinstall.sh"
+    "postinstall": "sh scripts/postinstall.sh"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^1.2.10",

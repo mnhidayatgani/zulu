@@ -5,8 +5,22 @@ FROM node:18-alpine AS base
 FROM base AS deps
 WORKDIR /app
 
+# Install build dependencies for canvas and other native modules
+RUN apk add --no-cache \
+    python3 \
+    make \
+    g++ \
+    cairo-dev \
+    jpeg-dev \
+    pango-dev \
+    giflib-dev \
+    pixman-dev
+
 # Copy package files
 COPY package.json package-lock.json* ./
+
+# Copy postinstall script before npm ci
+COPY scripts/postinstall.sh ./scripts/postinstall.sh
 
 # Install dependencies with clean slate
 RUN npm ci
@@ -14,6 +28,20 @@ RUN npm ci
 # Rebuild the source code only when needed
 FROM base AS builder
 WORKDIR /app
+
+# Accept build-time arguments
+ARG ENCRYPTION_KEY
+ARG CSRF_SECRET
+ARG NEXT_PUBLIC_SUPABASE_URL
+ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
+ARG SUPABASE_SERVICE_ROLE
+
+# Set as environment variables for build
+ENV ENCRYPTION_KEY=${ENCRYPTION_KEY}
+ENV CSRF_SECRET=${CSRF_SECRET}
+ENV NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+ENV SUPABASE_SERVICE_ROLE=${SUPABASE_SERVICE_ROLE}
 
 # Copy node_modules from deps
 COPY --from=deps /app/node_modules ./node_modules
@@ -30,6 +58,15 @@ RUN npm run build
 # Production image, copy all the files and run next
 FROM base AS runner
 WORKDIR /app
+
+# Install runtime dependencies for canvas
+RUN apk add --no-cache \
+    cairo \
+    jpeg \
+    pango \
+    giflib \
+    pixman \
+    wget
 
 # Set environment variables
 ENV NODE_ENV production

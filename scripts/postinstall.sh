@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # Postinstall script to fix TensorFlow models tsconfig issue
 # This creates the missing parent tsconfig that @tensorflow-models/face-detection expects

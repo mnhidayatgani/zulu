@@ -5,6 +5,12 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - ENCRYPTION_KEY=${ENCRYPTION_KEY}
+        - CSRF_SECRET=${CSRF_SECRET}
+        - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+        - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        - SUPABASE_SERVICE_ROLE=${SUPABASE_SERVICE_ROLE}
     ports:
       - "3000:3000"
     environment:
