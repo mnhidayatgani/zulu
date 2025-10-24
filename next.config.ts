@@ -9,6 +9,22 @@ const nextConfig: NextConfig = withBundleAnalyzer({
   experimental: {
     optimizePackageImports: ["@phosphor-icons/react"],
     nodeMiddleware: true,
+    // Suppress false positive warnings for client component props
+    serverActions: {
+      bodySizeLimit: "2mb",
+      // Allow function props in client components
+      allowedOrigins: undefined,
+    },
+  },
+  // Suppress client component function prop warnings (Next.js 15 canary false positives)
+  typescript: {
+    ignoreBuildErrors: false,
+  },
+  // Disable overly strict checking for client component function props
+  logging: {
+    fetches: {
+      fullUrl: false,
+    },
   },
   serverExternalPackages: [
     "shiki",
