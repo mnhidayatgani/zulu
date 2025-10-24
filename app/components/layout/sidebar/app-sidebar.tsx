@@ -12,13 +12,14 @@ import {
 } from "@/components/ui/sidebar"
 import { useChats } from "@/lib/chat-store/chats/provider"
 import {
-  MessageSquare,
+  Camera,
   Github,
-  Search,
+  MessageSquare,
   PenLine,
+  Pin,
+  Search,
   X,
 } from "lucide-react"
-import { Pin } from "lucide-react"
 import { useParams, useRouter } from "next/navigation"
 import { useMemo } from "react"
 import { HistoryTrigger } from "../../history/history-trigger"
@@ -90,6 +91,16 @@ export function AppSidebar() {
               }
               hasPopover={false}
             />
+            <button
+              className="hover:bg-accent/80 hover:text-foreground text-primary group/photography relative inline-flex w-full items-center rounded-md bg-transparent px-2 py-2 text-sm transition-colors"
+              type="button"
+              onClick={() => router.push("/photography")}
+            >
+              <div className="flex items-center gap-2">
+                <Camera size={20} />
+                Photography Studio
+              </div>
+            </button>
           </div>
           <SidebarProject />
           {isLoading ? (
