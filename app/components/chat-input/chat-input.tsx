@@ -22,6 +22,7 @@ import { ArrowUp, Shield, Square } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import { PromptSystem } from "../suggestions/prompt-system"
 import { ButtonFileUpload } from "./button-file-upload"
+import { ButtonPhotography } from "./button-photography"
 import { ButtonSearch } from "./button-search"
 import { FileList } from "./file-list"
 
@@ -213,6 +214,7 @@ export function ChatInput({
                 isUserAuthenticated={isUserAuthenticated}
                 model={selectedModel}
               />
+              <ButtonPhotography isUserAuthenticated={isUserAuthenticated} />
               {hasImageFiles && hasVisionSupport && onFaceProtectionChange && (
                 <Popover>
                   <PopoverTrigger asChild>
