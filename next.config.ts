@@ -10,7 +10,13 @@ const nextConfig: NextConfig = withBundleAnalyzer({
     optimizePackageImports: ["@phosphor-icons/react"],
     nodeMiddleware: true,
   },
-  serverExternalPackages: ["shiki", "vscode-oniguruma"],
+  serverExternalPackages: [
+    "shiki",
+    "vscode-oniguruma",
+    "@tensorflow/tfjs-node",
+    "@mapbox/node-pre-gyp",
+    "canvas",
+  ],
   images: {
     remotePatterns: [
       {
