@@ -4,12 +4,11 @@
  * Applies blur/protection to detected faces in images
  */
 
-import { BlurProcessor } from "@/lib/face-protection/core/blur-processor"
-import { FaceDetectionUtil } from "@/lib/face-protection/face-detection-util"
 import { NextRequest, NextResponse } from "next/server"
 
 export const runtime = "nodejs"
 export const maxDuration = 30
+export const dynamic = "force-dynamic"
 
 interface ProcessRequest {
   blurType?: "gaussian" | "pixelate" | "box"
@@ -90,6 +89,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // Convert file to buffer
     const arrayBuffer = await file.arrayBuffer()
     const buffer = Buffer.from(arrayBuffer)
+
+    // Dynamic imports to avoid build-time TensorFlow loading
+    const { FaceDetectionUtil } = await import(
+      "@/lib/face-protection/face-detection-util"
+    )
+    const { BlurProcessor } = await import(
+      "@/lib/face-protection/core/blur-processor"
+    )
 
     // Detect faces
     let faces: Awaited<

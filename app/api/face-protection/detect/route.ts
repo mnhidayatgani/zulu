@@ -4,11 +4,11 @@
  * Detects faces in uploaded images
  */
 
-import { FaceDetectionUtil } from "@/lib/face-protection/face-detection-util"
 import { NextRequest, NextResponse } from "next/server"
 
 export const runtime = "nodejs"
 export const maxDuration = 30
+export const dynamic = "force-dynamic"
 
 interface DetectionResponse {
   success: boolean
@@ -83,6 +83,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // Convert file to buffer
     const arrayBuffer = await file.arrayBuffer()
     const buffer = Buffer.from(arrayBuffer)
+
+    // Dynamic import to avoid build-time TensorFlow loading
+    const { FaceDetectionUtil } = await import(
+      "@/lib/face-protection/face-detection-util"
+    )
 
     // Initialize face detection
     const detector = await FaceDetectionUtil.getInstance()
