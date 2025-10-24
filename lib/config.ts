@@ -1,9 +1,10 @@
 import {
   BookOpen,
   Brain,
+  Camera,
   Code,
-  Lightbulb,
   FileText,
+  Lightbulb,
   Paintbrush,
   Sparkle,
 } from "lucide-react"
@@ -65,6 +66,18 @@ export const SUGGESTIONS = [
       "Design better CTAs with useful tips",
     ],
     icon: Paintbrush,
+  },
+  {
+    label: "Photography",
+    highlight: "Generate",
+    prompt: `Generate`,
+    items: [
+      "Generate a professional portrait of a businessman in a suit with natural lighting",
+      "Generate a product shot of a luxury watch on marble surface",
+      "Generate a landscape photo of mountains during golden hour",
+      "Generate food photography of gourmet pasta with soft diffused light",
+    ],
+    icon: Camera,
   },
   {
     label: "Research",
