@@ -214,7 +214,16 @@ export function ChatInput({
                 isUserAuthenticated={isUserAuthenticated}
                 model={selectedModel}
               />
-              <ButtonPhotography isUserAuthenticated={isUserAuthenticated} />
+              <ButtonPhotography
+                isUserAuthenticated={isUserAuthenticated}
+                currentPrompt={value}
+                onImageGenerated={(imageUrl, prompt) => {
+                  // Insert generated image info into chat input
+                  onValueChange(
+                    `Generated image: ${prompt}\n\nImage URL: ${imageUrl}`
+                  )
+                }}
+              />
               {hasImageFiles && hasVisionSupport && onFaceProtectionChange && (
                 <Popover>
                   <PopoverTrigger asChild>

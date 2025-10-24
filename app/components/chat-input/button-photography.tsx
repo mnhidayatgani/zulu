@@ -15,16 +15,35 @@ import {
 } from "@/components/ui/tooltip"
 import { PhotographyStudio } from "@/lib/photography/ui"
 import { Camera } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 type ButtonPhotographyProps = {
   isUserAuthenticated: boolean
+  currentPrompt?: string
+  onImageGenerated?: (imageUrl: string, prompt: string) => void
 }
 
 export function ButtonPhotography({
   isUserAuthenticated,
+  currentPrompt,
+  onImageGenerated,
 }: ButtonPhotographyProps) {
   const [open, setOpen] = useState(false)
+  const [initialPrompt, setInitialPrompt] = useState("")
+
+  // Update initial prompt when dialog opens with current chat input
+  useEffect(() => {
+    if (open && currentPrompt) {
+      setInitialPrompt(currentPrompt)
+    }
+  }, [open, currentPrompt])
+
+  const handleImageGenerated = (imageUrl: string, prompt: string) => {
+    if (onImageGenerated) {
+      onImageGenerated(imageUrl, prompt)
+      setOpen(false) // Close dialog after generation
+    }
+  }
 
   if (!isUserAuthenticated) {
     return null
@@ -52,7 +71,10 @@ export function ButtonPhotography({
         <DialogHeader>
           <DialogTitle>Photography Studio</DialogTitle>
         </DialogHeader>
-        <PhotographyStudio />
+        <PhotographyStudio
+          initialPrompt={initialPrompt}
+          onImageGenerated={handleImageGenerated}
+        />
       </DialogContent>
     </Dialog>
   )

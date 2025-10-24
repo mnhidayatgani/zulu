@@ -42,8 +42,16 @@ interface Provider {
   available: boolean
 }
 
-export function PhotographyStudio() {
-  const [prompt, setPrompt] = useState("")
+interface PhotographyStudioProps {
+  initialPrompt?: string
+  onImageGenerated?: (imageUrl: string, prompt: string) => void
+}
+
+export function PhotographyStudio({
+  initialPrompt = "",
+  onImageGenerated,
+}: PhotographyStudioProps = {}) {
+  const [prompt, setPrompt] = useState(initialPrompt)
   const [provider, setProvider] = useState<ProviderType | "">("")
   const [quality, setQuality] = useState<"standard" | "hd">("hd")
   const [size, setSize] = useState<"1024x1024" | "1024x1792" | "1792x1024">(
@@ -57,6 +65,13 @@ export function PhotographyStudio() {
   const [revisedPrompt, setRevisedPrompt] = useState<string | null>(null)
   const [providers, setProviders] = useState<Provider[]>([])
   const [error, setError] = useState<string | null>(null)
+
+  // Update prompt when initialPrompt changes
+  useEffect(() => {
+    if (initialPrompt && initialPrompt.trim()) {
+      setPrompt(initialPrompt)
+    }
+  }, [initialPrompt])
 
   // Fetch available providers
   useEffect(() => {
@@ -131,6 +146,11 @@ export function PhotographyStudio() {
           title: "Image Generated!",
           description: "Your professional photography image is ready",
         })
+
+        // Callback if provided (for chat integration)
+        if (onImageGenerated) {
+          onImageGenerated(data.imageUrl, prompt.trim())
+        }
       } else {
         const errorMessage = data.error || "Failed to generate image"
         setError(errorMessage)
