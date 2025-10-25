@@ -1,16 +1,93 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { signInWithGoogle } from "@/lib/api"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { signInWithEmail, signInWithGoogle, signUpWithEmail } from "@/lib/api"
 import { createClient } from "@/lib/supabase/client"
-import Image from "next/image"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { HeaderGoBack } from "../components/header-go-back"
 
+type AuthMode = "signin" | "signup"
+
 export default function LoginPage() {
+  const router = useRouter()
+  const [mode, setMode] = useState<AuthMode>("signin")
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [displayName, setDisplayName] = useState("")
+
+  async function handleEmailAuth(e: React.FormEvent) {
+    e.preventDefault()
+
+    if (!email || !password) {
+      setError("Please fill in all required fields")
+      return
+    }
+
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters")
+      return
+    }
+
+    const supabase = createClient()
+
+    if (!supabase) {
+      setError("Authentication is not configured")
+      return
+    }
+
+    try {
+      setIsLoading(true)
+      setError(null)
+
+      if (mode === "signup") {
+        const data = await signUpWithEmail(supabase, email, password, displayName)
+        
+        if (data?.user) {
+          // Check if email confirmation is required
+          if (data.user.identities && data.user.identities.length === 0) {
+            setError("This email is already registered. Please sign in instead.")
+            setMode("signin")
+          } else if (!data.session) {
+            setError("Please check your email to confirm your account before signing in.")
+          } else {
+            // Auto-signed in after signup
+            router.push("/")
+            router.refresh()
+          }
+        }
+      } else {
+        const data = await signInWithEmail(supabase, email, password)
+        
+        if (data?.session) {
+          router.push("/")
+          router.refresh()
+        }
+      }
+    } catch (err: unknown) {
+      console.error(`Error during ${mode}:`, err)
+      const errorMessage = (err as Error).message || "An unexpected error occurred"
+      
+      // Provide more user-friendly error messages
+      if (errorMessage.includes("Invalid login credentials")) {
+        setError("Invalid email or password. Please try again.")
+      } else if (errorMessage.includes("Email not confirmed")) {
+        setError("Please confirm your email address before signing in.")
+      } else if (errorMessage.includes("User already registered")) {
+        setError("This email is already registered. Please sign in instead.")
+        setMode("signin")
+      } else {
+        setError(errorMessage)
+      }
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   async function handleSignInWithGoogle() {
     const supabase = createClient()
@@ -51,21 +128,130 @@ export default function LoginPage() {
               Welcome to Zulu.Chat
             </h1>
             <p className="text-muted-foreground mt-3">
-              Sign in below to increase your message limits.
+              {mode === "signin" 
+                ? "Sign in to access your account" 
+                : "Create an account to get started"}
             </p>
           </div>
+
           {error && (
             <div className="bg-destructive/10 text-destructive rounded-md p-3 text-sm">
               {error}
             </div>
           )}
-          <div className="mt-8">
+
+          {/* Email/Password Form */}
+          <form onSubmit={handleEmailAuth} className="space-y-4">
+            {mode === "signup" && (
+              <div className="space-y-2">
+                <Label htmlFor="displayName">Display Name (Optional)</Label>
+                <Input
+                  id="displayName"
+                  type="text"
+                  placeholder="Your name"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  disabled={isLoading}
+                />
+              </div>
+            )}
+
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
+                required
+                autoComplete="email"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password">Password</Label>
+                {mode === "signin" && (
+                  <Link
+                    href="/auth/forgot-password"
+                    className="text-muted-foreground hover:text-foreground text-xs underline"
+                  >
+                    Forgot password?
+                  </Link>
+                )}
+              </div>
+              <Input
+                id="password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
+                required
+                minLength={6}
+                autoComplete={mode === "signin" ? "current-password" : "new-password"}
+              />
+              {mode === "signup" && (
+                <p className="text-muted-foreground text-xs">
+                  Must be at least 6 characters
+                </p>
+              )}
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full"
+              size="lg"
+              disabled={isLoading}
+            >
+              {isLoading 
+                ? "Processing..." 
+                : mode === "signin" 
+                  ? "Sign In" 
+                  : "Create Account"}
+            </Button>
+          </form>
+
+          {/* Toggle between Sign In and Sign Up */}
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => {
+                setMode(mode === "signin" ? "signup" : "signin")
+                setError(null)
+              }}
+              className="text-muted-foreground hover:text-foreground text-sm underline"
+              disabled={isLoading}
+            >
+              {mode === "signin" 
+                ? "Don't have an account? Sign up" 
+                : "Already have an account? Sign in"}
+            </button>
+          </div>
+
+          {/* Divider */}
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <span className="bg-background w-full border-t" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-background text-muted-foreground px-2">
+                Or continue with
+              </span>
+            </div>
+          </div>
+
+          {/* Google OAuth */}
+          <div>
             <Button
               variant="secondary"
               className="w-full text-base sm:text-base"
               size="lg"
               onClick={handleSignInWithGoogle}
               disabled={isLoading}
+              type="button"
             >
               <img
                 src="https://www.google.com/favicon.ico"

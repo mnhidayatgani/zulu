@@ -217,11 +217,30 @@ export function ChatInput({
               <ButtonPhotography
                 isUserAuthenticated={isUserAuthenticated}
                 currentPrompt={value}
-                onImageGenerated={(imageUrl, prompt) => {
-                  // Insert generated image info into chat input
-                  onValueChange(
-                    `Generated image: ${prompt}\n\nImage URL: ${imageUrl}`
-                  )
+                onImageGenerated={async (imageUrl, prompt) => {
+                  try {
+                    // Fetch the generated image
+                    const response = await fetch(imageUrl)
+                    const blob = await response.blob()
+                    
+                    // Convert to File object
+                    const file = new File(
+                      [blob], 
+                      `generated-${Date.now()}.png`, 
+                      { type: 'image/png' }
+                    )
+                    
+                    // Add to files
+                    onFileUpload([file])
+                    
+                    // Update prompt with context
+                    const contextText = value 
+                      ? `${value}\n\n[Generated image: ${prompt}]`
+                      : `[Generated image: ${prompt}]`
+                    onValueChange(contextText)
+                  } catch (error) {
+                    console.error('Failed to add generated image:', error)
+                  }
                 }}
               />
               {hasImageFiles && hasVisionSupport && onFaceProtectionChange && (
