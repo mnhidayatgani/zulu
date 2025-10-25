@@ -63,11 +63,11 @@ const supabase = createClient(
 )
 
 // Test data
-const timestamp = Date.now()
 const testUser = {
-  email: `test-${timestamp}@zulu.test`,
+  email: `test-${Date.now()}@example.com`,
   password: 'TestPassword123!@#',
-  displayName: `Test User ${timestamp}`,
+  displayName: 'Test User',
+  userId: null
 }
 
 // Test scenarios
