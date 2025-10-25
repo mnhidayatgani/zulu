@@ -18,6 +18,7 @@ type UserKeyStatus = {
   perplexity: boolean
   xai: boolean
   anthropic: boolean
+  vultr: boolean
   [key: string]: boolean // Allow for additional providers
 }
 
@@ -45,6 +46,7 @@ export function ModelProvider({ children }: { children: React.ReactNode }) {
     perplexity: false,
     xai: false,
     anthropic: false,
+    vultr: false,
   })
   const [favoriteModels, setFavoriteModels] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -79,6 +81,7 @@ export function ModelProvider({ children }: { children: React.ReactNode }) {
         perplexity: false,
         xai: false,
         anthropic: false,
+        vultr: false,
       })
     }
   }, [])

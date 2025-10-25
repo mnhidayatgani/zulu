@@ -10,6 +10,7 @@ import Ollama from "@/components/icons/ollama"
 import OpenAI from "@/components/icons/openai"
 import OpenRouter from "@/components/icons/openrouter"
 import Preplexity from "@/components/icons/perplexity"
+import { VultrIcon } from "@/components/icons/vultr-icon"
 import Xai from "@/components/icons/xai"
 
 export type Provider = {
@@ -84,5 +85,10 @@ export const PROVIDERS: Provider[] = [
     id: "perplexity",
     name: "Perplexity",
     icon: Preplexity,
+  },
+  {
+    id: "vultr",
+    name: "Vultr",
+    icon: VultrIcon,
   },
 ] as Provider[]

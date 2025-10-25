@@ -14,6 +14,7 @@ import type {
   OpenAIModel,
   PerplexityModel,
   SupportedModel,
+  VultrModel,
   XaiModel,
 } from "./types"
 
@@ -24,6 +25,7 @@ type PerplexityProviderSettings = Parameters<typeof perplexity>[0]
 type AnthropicProviderSettings = Parameters<typeof anthropic>[1]
 type XaiProviderSettings = Parameters<typeof xai>[1]
 type OllamaProviderSettings = OpenAIChatSettings // Ollama uses OpenAI-compatible API
+type VultrProviderSettings = OpenAIChatSettings // Vultr uses OpenAI-compatible API
 
 type ModelSettings<T extends SupportedModel> = T extends OpenAIModel
   ? OpenAIChatSettings
@@ -39,7 +41,9 @@ type ModelSettings<T extends SupportedModel> = T extends OpenAIModel
             ? XaiProviderSettings
             : T extends OllamaModel
               ? OllamaProviderSettings
-              : never
+              : T extends VultrModel
+                ? VultrProviderSettings
+                : never
 
 export type OpenProvidersOptions<T extends SupportedModel> = ModelSettings<T>
 
@@ -63,6 +67,23 @@ const createOllamaProvider = () => {
     baseURL: getOllamaBaseURL(),
     apiKey: "ollama", // Ollama doesn't require a real API key
     name: "ollama",
+  })
+}
+
+// Get Vultr base URL from environment or use default
+const getVultrBaseURL = () => {
+  return (
+    process.env.VULTR_BASE_URL?.replace(/\/+$/, "") ||
+    "https://api.vultrinference.com/v1"
+  )
+}
+
+// Create Vultr provider instance with configurable baseURL
+const createVultrProvider = (apiKey?: string) => {
+  return createOpenAI({
+    baseURL: getVultrBaseURL(),
+    apiKey: apiKey || process.env.VULTR_API_KEY || "",
+    name: "vultr",
   })
 }
 
@@ -153,6 +174,14 @@ export function openproviders<T extends SupportedModel>(
     return ollamaProvider(
       modelId as OllamaModel,
       settings as OllamaProviderSettings
+    )
+  }
+
+  if (provider === "vultr") {
+    const vultrProvider = createVultrProvider(apiKey)
+    return vultrProvider(
+      modelId as VultrModel,
+      settings as VultrProviderSettings
     )
   }
 

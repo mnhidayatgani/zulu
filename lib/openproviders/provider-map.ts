@@ -122,6 +122,13 @@ const MODEL_PROVIDER_MAP: Record<string, Provider> = {
   // Static Ollama models
   "llama3.2:latest": "ollama",
   "qwen2.5-coder:latest": "ollama",
+
+  // Vultr
+  "qwen2.5-coder-32b-instruct": "vultr",
+  "deepseek-r1-distill-qwen-32b": "vultr",
+  "deepseek-r1-distill-llama-70b": "vultr",
+  "gpt-oss-120b": "vultr",
+  "kimi-k2-instruct": "vultr",
 }
 
 // Function to check if a model is likely an Ollama model based on naming patterns

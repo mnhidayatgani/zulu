@@ -46,6 +46,9 @@ ANTHROPIC_API_KEY=your_anthropic_api_key
 # Xai
 XAI_API_KEY=your_xai_api_key
 
+# Vultr
+VULTR_API_KEY=your_vultr_api_key
+
 # Ollama (for local AI models)
 OLLAMA_BASE_URL=http://localhost:11434
 

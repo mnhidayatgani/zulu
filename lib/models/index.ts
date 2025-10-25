@@ -1,4 +1,5 @@
 import { FREE_MODELS_IDS } from "../config"
+import { env } from "../openproviders/env"
 import { claudeModels } from "./data/claude"
 import { deepseekModels } from "./data/deepseek"
 import { geminiModels } from "./data/gemini"
@@ -8,6 +9,7 @@ import { getOllamaModels, ollamaModels } from "./data/ollama"
 import { openaiModels } from "./data/openai"
 import { openrouterModels } from "./data/openrouter"
 import { perplexityModels } from "./data/perplexity"
+import { vultrModels } from "./data/vultr"
 import { ModelConfig } from "./types"
 
 // Static models (always available)
@@ -21,6 +23,7 @@ const STATIC_MODELS: ModelConfig[] = [
   ...geminiModels,
   ...ollamaModels, // Static fallback Ollama models
   ...openrouterModels,
+  ...vultrModels,
 ]
 
 // Dynamic models cache
@@ -59,6 +62,18 @@ export async function getAllModels(): Promise<ModelConfig[]> {
 export async function getModelsWithAccessFlags(): Promise<ModelConfig[]> {
   const models = await getAllModels()
 
+  // Map of provider IDs to their environment API keys
+  const providerEnvKeys: Record<string, string | undefined> = {
+    openai: env.OPENAI_API_KEY,
+    mistral: env.MISTRAL_API_KEY,
+    perplexity: env.PERPLEXITY_API_KEY,
+    google: env.GOOGLE_GENERATIVE_AI_API_KEY,
+    anthropic: env.ANTHROPIC_API_KEY,
+    xai: env.XAI_API_KEY,
+    openrouter: env.OPENROUTER_API_KEY,
+    vultr: env.VULTR_API_KEY,
+  }
+
   const freeModels = models
     .filter(
       (model) =>
@@ -73,7 +88,8 @@ export async function getModelsWithAccessFlags(): Promise<ModelConfig[]> {
     .filter((model) => !freeModels.map((m) => m.id).includes(model.id))
     .map((model) => ({
       ...model,
-      accessible: false,
+      // Make accessible if system API key exists for this provider
+      accessible: !!providerEnvKeys[model.providerId],
     }))
 
   return [...freeModels, ...proModels]
