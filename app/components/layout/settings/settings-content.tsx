@@ -5,7 +5,7 @@ import { DrawerClose } from "@/components/ui/drawer"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { isSupabaseEnabled } from "@/lib/supabase/config"
 import { cn, isDev } from "@/lib/utils"
-import { Box, Key, Paintbrush, Plug, Settings, XIcon } from "lucide-react"
+import { Box, FileText, Key, Paintbrush, Plug, Settings, X } from "lucide-react"
 import { useState } from "react"
 import { ByokSection } from "./apikeys/byok-section"
 import { InteractionPreferences } from "./appearance/interaction-preferences"
@@ -17,12 +17,13 @@ import { OllamaSection } from "./connections/ollama-section"
 import { AccountManagement } from "./general/account-management"
 import { UserProfile } from "./general/user-profile"
 import { ModelsSettings } from "./models/models-settings"
+import { TemplatesSettings } from "./templates/templates-settings"
 
 type SettingsContentProps = {
   isDrawer?: boolean
 }
 
-type TabType = "general" | "appearance" | "models" | "connections"
+type TabType = "general" | "appearance" | "models" | "templates" | "connections"
 
 export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
   const [activeTab, setActiveTab] = useState<TabType>("general")
@@ -39,7 +40,7 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
           <h2 className="text-lg font-medium">Settings</h2>
           <DrawerClose asChild>
             <Button variant="ghost" size="icon">
-              <XIcon className="size-4" />
+              <X className="size-4" />
             </Button>
           </DrawerClose>
         </div>
@@ -87,6 +88,13 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
                   <span>Models</span>
                 </TabsTrigger>
                 <TabsTrigger
+                  value="templates"
+                  className="flex shrink-0 items-center gap-2"
+                >
+                  <FileText className="size-4" />
+                  <span>Templates</span>
+                </TabsTrigger>
+                <TabsTrigger
                   value="connections"
                   className="flex shrink-0 items-center gap-2"
                 >
@@ -119,6 +127,10 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
             <TabsContent value="models" className="px-6">
               <ModelsSettings />
               {/* <ModelVisibilitySettings /> */}
+            </TabsContent>
+
+            <TabsContent value="templates" className="px-6">
+              <TemplatesSettings />
             </TabsContent>
 
             <TabsContent value="connections" className="space-y-6 px-6">
@@ -171,6 +183,15 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
                   </div>
                 </TabsTrigger>
                 <TabsTrigger
+                  value="templates"
+                  className="w-full justify-start rounded-md px-3 py-2 text-left"
+                >
+                  <div className="flex items-center gap-2">
+                    <FileText className="size-4" />
+                    <span>Templates</span>
+                  </div>
+                </TabsTrigger>
+                <TabsTrigger
                   value="connections"
                   className="w-full justify-start rounded-md px-3 py-2 text-left"
                 >
@@ -206,6 +227,10 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
               <TabsContent value="models" className="mt-0 space-y-6">
                 <ModelsSettings />
                 {/* <ModelVisibilitySettings /> */}
+              </TabsContent>
+
+              <TabsContent value="templates" className="mt-0 space-y-6">
+                <TemplatesSettings />
               </TabsContent>
 
               <TabsContent value="connections" className="mt-0 space-y-6">
