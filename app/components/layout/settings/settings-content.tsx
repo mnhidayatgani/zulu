@@ -5,7 +5,16 @@ import { DrawerClose } from "@/components/ui/drawer"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { isSupabaseEnabled } from "@/lib/supabase/config"
 import { cn, isDev } from "@/lib/utils"
-import { Box, FileText, Key, Paintbrush, Plug, Settings, X } from "lucide-react"
+import {
+  Box,
+  Brain,
+  FileText,
+  Key,
+  Paintbrush,
+  Plug,
+  Settings,
+  X,
+} from "lucide-react"
 import { useState } from "react"
 import { ByokSection } from "./apikeys/byok-section"
 import { InteractionPreferences } from "./appearance/interaction-preferences"
@@ -16,6 +25,7 @@ import { DeveloperTools } from "./connections/developer-tools"
 import { OllamaSection } from "./connections/ollama-section"
 import { AccountManagement } from "./general/account-management"
 import { UserProfile } from "./general/user-profile"
+import { MemorySettings } from "./memory/memory-settings"
 import { ModelsSettings } from "./models/models-settings"
 import { TemplatesSettings } from "./templates/templates-settings"
 
@@ -23,7 +33,13 @@ type SettingsContentProps = {
   isDrawer?: boolean
 }
 
-type TabType = "general" | "appearance" | "models" | "templates" | "connections"
+type TabType =
+  | "general"
+  | "appearance"
+  | "models"
+  | "templates"
+  | "memory"
+  | "connections"
 
 export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
   const [activeTab, setActiveTab] = useState<TabType>("general")
@@ -95,6 +111,13 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
                   <span>Templates</span>
                 </TabsTrigger>
                 <TabsTrigger
+                  value="memory"
+                  className="flex shrink-0 items-center gap-2"
+                >
+                  <Brain className="size-4" />
+                  <span>Memory</span>
+                </TabsTrigger>
+                <TabsTrigger
                   value="connections"
                   className="flex shrink-0 items-center gap-2"
                 >
@@ -131,6 +154,10 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
 
             <TabsContent value="templates" className="px-6">
               <TemplatesSettings />
+            </TabsContent>
+
+            <TabsContent value="memory" className="px-6">
+              <MemorySettings />
             </TabsContent>
 
             <TabsContent value="connections" className="space-y-6 px-6">
@@ -192,6 +219,15 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
                   </div>
                 </TabsTrigger>
                 <TabsTrigger
+                  value="memory"
+                  className="w-full justify-start rounded-md px-3 py-2 text-left"
+                >
+                  <div className="flex items-center gap-2">
+                    <Brain className="size-4" />
+                    <span>Memory</span>
+                  </div>
+                </TabsTrigger>
+                <TabsTrigger
                   value="connections"
                   className="w-full justify-start rounded-md px-3 py-2 text-left"
                 >
@@ -231,6 +267,10 @@ export function SettingsContent({ isDrawer = false }: SettingsContentProps) {
 
               <TabsContent value="templates" className="mt-0 space-y-6">
                 <TemplatesSettings />
+              </TabsContent>
+
+              <TabsContent value="memory" className="mt-0 space-y-6">
+                <MemorySettings />
               </TabsContent>
 
               <TabsContent value="connections" className="mt-0 space-y-6">

@@ -15,7 +15,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { useUser } from "@/lib/user-store/provider"
-import { Github } from "lucide-react"
+import { Github, ImageIcon } from "lucide-react"
+import Link from "next/link"
 import { useState } from "react"
 import { AppInfoTrigger } from "./app-info/app-info-trigger"
 import { FeedbackTrigger } from "./feedback/feedback-trigger"
@@ -70,6 +71,16 @@ export function UserMenu() {
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <SettingsTrigger onOpenChange={handleSettingsOpenChange} />
+        <DropdownMenuItem asChild>
+          <Link
+            href="/tools/image"
+            className="flex items-center gap-2"
+            onClick={() => setMenuOpen(false)}
+          >
+            <ImageIcon className="size-4" />
+            <span>Image Tools</span>
+          </Link>
+        </DropdownMenuItem>
         <FeedbackTrigger />
         <AppInfoTrigger />
         <DropdownMenuSeparator />
