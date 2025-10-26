@@ -351,6 +351,62 @@ export type Database = {
           },
         ]
       }
+      chat_templates: {
+        Row: {
+          id: string
+          user_id: string | null
+          is_system: boolean
+          is_public: boolean
+          name: string
+          description: string | null
+          content: string
+          category: string | null
+          variables: Json
+          tags: string[] | null
+          usage_count: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string | null
+          is_system?: boolean
+          is_public?: boolean
+          name: string
+          description?: string | null
+          content: string
+          category?: string | null
+          variables?: Json
+          tags?: string[] | null
+          usage_count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string | null
+          is_system?: boolean
+          is_public?: boolean
+          name?: string
+          description?: string | null
+          content?: string
+          category?: string | null
+          variables?: Json
+          tags?: string[] | null
+          usage_count?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_templates_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
