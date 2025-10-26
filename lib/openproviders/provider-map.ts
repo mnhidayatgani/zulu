@@ -58,7 +58,7 @@ const MODEL_PROVIDER_MAP: Record<string, Provider> = {
   "open-mixtral-8x22b": "mistral",
 
   //Perplexity
-  "sonar":"perplexity",
+  sonar: "perplexity",
   "sonar-pro": "perplexity",
   "sonar-deep-research": "perplexity",
   "sonar-reasoning-pro": "perplexity",
@@ -124,15 +124,11 @@ const MODEL_PROVIDER_MAP: Record<string, Provider> = {
   "qwen2.5-coder:latest": "ollama",
 
   // Vultr
-  "llama-3.3-70b-instruct": "vultr",
-  "llama-3.1-405b-instruct": "vultr",
-  "llama-3.1-70b-instruct": "vultr",
-  "llama-3.1-8b-instruct": "vultr",
-  "llama-3.2-3b-instruct": "vultr",
-  "llama-3.2-1b-instruct": "vultr",
-  "mixtral-8x7b-instruct": "vultr",
-  "qwen-2.5-72b-instruct": "vultr",
-  "qwen-2.5-coder-32b-instruct": "vultr",
+  "qwen2.5-coder-32b-instruct": "vultr",
+  "deepseek-r1-distill-qwen-32b": "vultr",
+  "deepseek-r1-distill-llama-70b": "vultr",
+  "gpt-oss-120b": "vultr",
+  "kimi-k2-instruct": "vultr",
 
   // Groq
   "llama-3.3-70b-versatile": "groq",

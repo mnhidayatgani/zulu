@@ -50,7 +50,7 @@ export type MistralModel =
   | "open-mixtral-8x7b"
   | "open-mixtral-8x22b"
 
-export type PerplexityModel = 
+export type PerplexityModel =
   | "sonar"
   | "sonar-pro"
   | "sonar-deep-research"
@@ -113,15 +113,11 @@ export type XaiModel =
   | "grok-beta"
 
 export type VultrModel =
-  | "llama-3.3-70b-instruct"
-  | "llama-3.1-405b-instruct"
-  | "llama-3.1-70b-instruct"
-  | "llama-3.1-8b-instruct"
-  | "llama-3.2-3b-instruct"
-  | "llama-3.2-1b-instruct"
-  | "mixtral-8x7b-instruct"
-  | "qwen-2.5-72b-instruct"
-  | "qwen-2.5-coder-32b-instruct"
+  | "qwen2.5-coder-32b-instruct"
+  | "deepseek-r1-distill-qwen-32b"
+  | "deepseek-r1-distill-llama-70b"
+  | "gpt-oss-120b"
+  | "kimi-k2-instruct"
 
 export type GroqModel =
   | "llama-3.3-70b-versatile"
