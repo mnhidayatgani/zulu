@@ -1,9 +1,12 @@
 import { SYSTEM_PROMPT_DEFAULT } from "@/lib/config"
+import { formatMemoriesForContext } from "@/lib/memory/utils"
 import { getAllModels } from "@/lib/models"
 import { getProviderForModel } from "@/lib/openproviders/provider-map"
+import { createClient } from "@/lib/supabase/server"
 import type { ProviderWithoutOllama } from "@/lib/user-keys"
 import { Attachment } from "@ai-sdk/ui-utils"
 import { Message as MessageAISDK, streamText, ToolSet } from "ai"
+import OpenAI from "openai"
 import {
   incrementMessageCount,
   logUserMessage,
@@ -80,6 +83,61 @@ export async function POST(req: Request) {
 
     const effectiveSystemPrompt = systemPrompt || SYSTEM_PROMPT_DEFAULT
 
+    // Smart Context Memory - Inject relevant memories
+    let memoryContext = ""
+    if (isAuthenticated && userId) {
+      try {
+        const supabaseClient = await createClient()
+        if (!supabaseClient) {
+          throw new Error("Failed to create Supabase client")
+        }
+
+        const userMessage = messages[messages.length - 1]
+
+        // Generate embedding for user's latest message
+        const openai = new OpenAI({
+          apiKey: process.env.OPENAI_API_KEY,
+        })
+
+        const embeddingResponse = await openai.embeddings.create({
+          model: "text-embedding-3-small",
+          input: userMessage.content,
+        })
+
+        const embedding = embeddingResponse.data[0].embedding
+
+        // Search for similar memories
+        const { data: memories, error } = await supabaseClient.rpc(
+          "search_similar_memories",
+          {
+            query_user_id: userId,
+            query_embedding: JSON.stringify(embedding),
+            match_count: 5,
+            match_threshold: 0.7,
+          }
+        )
+
+        if (!error && memories && memories.length > 0) {
+          memoryContext = formatMemoriesForContext(memories as any)
+
+          // Track that these memories were used
+          for (const memory of memories) {
+            await supabaseClient.rpc("increment_memory_access", {
+              memory_id: memory.id,
+            })
+          }
+        }
+      } catch (err) {
+        console.error("Failed to inject memories:", err)
+        // Continue without memories if there's an error
+      }
+    }
+
+    // Combine system prompt with memory context
+    const finalSystemPrompt = memoryContext
+      ? `${effectiveSystemPrompt}\n\n## Relevant Context from Memory\n${memoryContext}`
+      : effectiveSystemPrompt
+
     let apiKey: string | undefined
     if (isAuthenticated && userId) {
       const { getEffectiveApiKey } = await import("@/lib/user-keys")
@@ -91,7 +149,7 @@ export async function POST(req: Request) {
 
     const result = streamText({
       model: modelConfig.apiSdk(apiKey, { enableSearch }),
-      system: effectiveSystemPrompt,
+      system: finalSystemPrompt,
       messages: messages,
       tools: {} as ToolSet,
       maxSteps: 10,
