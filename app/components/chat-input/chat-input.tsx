@@ -7,6 +7,7 @@ import {
   PromptInputActions,
   PromptInputTextarea,
 } from "@/components/prompt-kit/prompt-input"
+import { TemplateSelector } from "@/components/templates/template-selector"
 import { Button } from "@/components/ui/button"
 import {
   Popover,
@@ -222,27 +223,40 @@ export function ChatInput({
                     // Fetch the generated image
                     const response = await fetch(imageUrl)
                     const blob = await response.blob()
-                    
+
                     // Convert to File object
                     const file = new File(
-                      [blob], 
-                      `generated-${Date.now()}.png`, 
-                      { type: 'image/png' }
+                      [blob],
+                      `generated-${Date.now()}.png`,
+                      { type: "image/png" }
                     )
-                    
+
                     // Add to files
                     onFileUpload([file])
-                    
+
                     // Update prompt with context
-                    const contextText = value 
+                    const contextText = value
                       ? `${value}\n\n[Generated image: ${prompt}]`
                       : `[Generated image: ${prompt}]`
                     onValueChange(contextText)
                   } catch (error) {
-                    console.error('Failed to add generated image:', error)
+                    console.error("Failed to add generated image:", error)
                   }
                 }}
               />
+              {isUserAuthenticated && (
+                <TemplateSelector
+                  onTemplateApply={(content) => {
+                    // If chat input is empty, replace with template
+                    // If has content, append template
+                    const newValue = value.trim()
+                      ? `${value}\n\n${content}`
+                      : content
+                    onValueChange(newValue)
+                  }}
+                  variant="icon"
+                />
+              )}
               {hasImageFiles && hasVisionSupport && onFaceProtectionChange && (
                 <Popover>
                   <PopoverTrigger asChild>
