@@ -9,6 +9,7 @@ import { getProviderForModel } from "./provider-map"
 import type {
   AnthropicModel,
   GeminiModel,
+  GroqModel,
   MistralModel,
   OllamaModel,
   OpenAIModel,
@@ -26,6 +27,7 @@ type AnthropicProviderSettings = Parameters<typeof anthropic>[1]
 type XaiProviderSettings = Parameters<typeof xai>[1]
 type OllamaProviderSettings = OpenAIChatSettings // Ollama uses OpenAI-compatible API
 type VultrProviderSettings = OpenAIChatSettings // Vultr uses OpenAI-compatible API
+type GroqProviderSettings = OpenAIChatSettings // Groq uses OpenAI-compatible API
 
 type ModelSettings<T extends SupportedModel> = T extends OpenAIModel
   ? OpenAIChatSettings
@@ -43,7 +45,9 @@ type ModelSettings<T extends SupportedModel> = T extends OpenAIModel
               ? OllamaProviderSettings
               : T extends VultrModel
                 ? VultrProviderSettings
-                : never
+                : T extends GroqModel
+                  ? GroqProviderSettings
+                  : never
 
 export type OpenProvidersOptions<T extends SupportedModel> = ModelSettings<T>
 
@@ -84,6 +88,23 @@ const createVultrProvider = (apiKey?: string) => {
     baseURL: getVultrBaseURL(),
     apiKey: apiKey || process.env.VULTR_API_KEY || "",
     name: "vultr",
+  })
+}
+
+// Get Groq base URL from environment or use default
+const getGroqBaseURL = () => {
+  return (
+    process.env.GROQ_BASE_URL?.replace(/\/+$/, "") ||
+    "https://api.groq.com/openai/v1"
+  )
+}
+
+// Create Groq provider instance with configurable baseURL
+const createGroqProvider = (apiKey?: string) => {
+  return createOpenAI({
+    baseURL: getGroqBaseURL(),
+    apiKey: apiKey || process.env.GROQ_API_KEY || "",
+    name: "groq",
   })
 }
 
@@ -182,6 +203,14 @@ export function openproviders<T extends SupportedModel>(
     return vultrProvider(
       modelId as VultrModel,
       settings as VultrProviderSettings
+    )
+  }
+
+  if (provider === "groq") {
+    const groqProvider = createGroqProvider(apiKey)
+    return groqProvider(
+      modelId as GroqModel,
+      settings as GroqProviderSettings
     )
   }
 

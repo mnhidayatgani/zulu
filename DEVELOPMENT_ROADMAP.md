@@ -209,15 +209,71 @@ Currently: **Testing & Validation** - End-to-end testing with production API key
 
 #### Short-term (Next 1-2 months)
 
-- [ ] Photography Suite - Image Enhancement
-  - [ ] Color grading system
-  - [ ] Lighting optimization tools
-  - [ ] Portrait enhancement (with face protection)
-  - [ ] Background manipulation
+**Phase 3: Advanced AI Provider Integration**
+
+- [ ] **Groq Integration** (Ultra-Fast AI) - Priority: HIGH ⭐
+  - [ ] Provider setup (lib/openproviders/groq.ts)
+  - [ ] Add 6-8 Groq models to config
+  - [ ] BYOK support for Groq API keys
+  - [ ] Streaming responses implementation
+  - [ ] Speed comparison metrics
+  - **Models:** Llama 3.1, Mixtral, Gemma 2
+  - **Impact:** 10-20x faster responses (500+ tokens/second)
+  - **Estimasi:** 1-2 jam
+  - **Difficulty:** ⭐⭐ (Medium)
+
+**Phase 4: Photography Suite Enhancement**
+
+- [ ] **Advanced Image Tools** - Priority: MEDIUM ⭐⭐
+  - [ ] Image resize/crop in chat
+  - [ ] Brightness/contrast adjustment
+  - [ ] Filter presets (B&W, Vintage, Sepia, etc.)
+  - [ ] Multiple image batch processing
+  - [ ] Before/After comparison slider
+  - [ ] API endpoint: /api/image/edit
+  - [ ] Canvas-based editing interface
+  - **Estimasi:** 2-3 jam
+  - **Difficulty:** ⭐⭐⭐ (Medium-High)
+
+- [ ] Photography Suite - Color Grading System
+  - [ ] Professional LUT support
+  - [ ] Color wheel interface
+  - [ ] Preset color grades (Cinematic, Vintage, etc.)
+
 - [ ] Photography Suite - Batch Processing
+  - [ ] Multi-image processing queue
+  - [ ] Parallel processing optimization
+
+**Phase 5: Productivity & User Experience**
+
+- [ ] **Chat Templates & Presets** - Priority: HIGH ⭐
+  - [ ] Predefined templates (Coding, Writing, Analysis)
+  - [ ] Custom user templates
+  - [ ] Quick-load system prompts
+  - [ ] Template sharing/export
+  - [ ] Variable support ({{name}}, {{topic}})
+  - [ ] Supabase table for user templates
+  - [ ] Template selector UI component
+  - **Estimasi:** 2-3 jam
+  - **Difficulty:** ⭐⭐⭐ (Medium-High)
+
+- [ ] **Smart Context Memory** - Priority: MEDIUM ⭐⭐⭐
+  - [ ] Extract & store user facts from conversations
+  - [ ] Auto-inject relevant context in new chats
+  - [ ] Fact management UI (view/edit/delete)
+  - [ ] OpenAI embeddings integration
+  - [ ] Supabase vector search setup
+  - [ ] Privacy controls & user consent
+  - [ ] Memory API endpoints (CRUD)
+  - **Estimasi:** 3-4 jam
+  - **Difficulty:** ⭐⭐⭐⭐ (High - kompleks)
+
+**Phase 6: Additional Integrations**
+
 - [ ] Additional AI Provider Integration
   - [ ] Stability AI (Stable Diffusion)
   - [ ] Replicate API
+  - [ ] Together AI
 
 #### Medium-term (Next 3-6 months)
 

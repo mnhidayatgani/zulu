@@ -4,6 +4,7 @@ import DeepSeek from "@/components/icons/deepseek"
 import Gemini from "@/components/icons/gemini"
 import Google from "@/components/icons/google"
 import Grok from "@/components/icons/grok"
+import { GroqIcon } from "@/components/icons/groq"
 import Meta from "@/components/icons/meta"
 import Mistral from "@/components/icons/mistral"
 import Ollama from "@/components/icons/ollama"
@@ -90,5 +91,10 @@ export const PROVIDERS: Provider[] = [
     id: "vultr",
     name: "Vultr",
     icon: VultrIcon,
+  },
+  {
+    id: "groq",
+    name: "Groq",
+    icon: GroqIcon,
   },
 ] as Provider[]

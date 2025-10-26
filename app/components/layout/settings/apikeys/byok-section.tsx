@@ -2,6 +2,7 @@
 
 import ClaudeIcon from "@/components/icons/claude"
 import GoogleIcon from "@/components/icons/google"
+import { GroqIcon } from "@/components/icons/groq"
 import MistralIcon from "@/components/icons/mistral"
 import OpenAIIcon from "@/components/icons/openai"
 import OpenRouterIcon from "@/components/icons/openrouter"
@@ -94,6 +95,14 @@ const PROVIDERS: Provider[] = [
     placeholder: "sk-ant-...",
     getKeyUrl: "https://console.anthropic.com/settings/keys",
     defaultKey: "sk-ant-............",
+  },
+  {
+    id: "groq",
+    name: "Groq",
+    icon: GroqIcon,
+    placeholder: "gsk_...",
+    getKeyUrl: "https://console.groq.com/keys",
+    defaultKey: "gsk_............",
   },
 ]
 

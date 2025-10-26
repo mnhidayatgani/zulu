@@ -4,6 +4,7 @@ import { claudeModels } from "./data/claude"
 import { deepseekModels } from "./data/deepseek"
 import { geminiModels } from "./data/gemini"
 import { grokModels } from "./data/grok"
+import { groqModels } from "./data/groq"
 import { mistralModels } from "./data/mistral"
 import { getOllamaModels, ollamaModels } from "./data/ollama"
 import { openaiModels } from "./data/openai"
@@ -24,6 +25,7 @@ const STATIC_MODELS: ModelConfig[] = [
   ...ollamaModels, // Static fallback Ollama models
   ...openrouterModels,
   ...vultrModels,
+  ...groqModels,
 ]
 
 // Dynamic models cache
@@ -72,6 +74,7 @@ export async function getModelsWithAccessFlags(): Promise<ModelConfig[]> {
     xai: env.XAI_API_KEY,
     openrouter: env.OPENROUTER_API_KEY,
     vultr: env.VULTR_API_KEY,
+    groq: env.GROQ_API_KEY,
   }
 
   const freeModels = models

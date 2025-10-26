@@ -123,6 +123,19 @@ export type VultrModel =
   | "qwen-2.5-72b-instruct"
   | "qwen-2.5-coder-32b-instruct"
 
+export type GroqModel =
+  | "llama-3.3-70b-versatile"
+  | "llama-3.1-70b-versatile"
+  | "llama-3.1-8b-instant"
+  | "llama-3.2-1b-preview"
+  | "llama-3.2-3b-preview"
+  | "llama-3.2-11b-vision-preview"
+  | "llama-3.2-90b-vision-preview"
+  | "llama-guard-3-8b"
+  | "mixtral-8x7b-32768"
+  | "gemma2-9b-it"
+  | "gemma-7b-it"
+
 export type OpenRouterModel =
   | "openrouter:deepseek/deepseek-r1:free"
   | "openrouter:anthropic/claude-3.7-sonnet:thinking"
@@ -148,6 +161,7 @@ export type Provider =
   | "ollama"
   | "openrouter"
   | "vultr"
+  | "groq"
 
 export type SupportedModel =
   | OpenAIModel
@@ -159,3 +173,4 @@ export type SupportedModel =
   | OllamaModel
   | OpenRouterModel
   | VultrModel
+  | GroqModel

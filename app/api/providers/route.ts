@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
       xai: process.env.XAI_API_KEY,
       openrouter: process.env.OPENROUTER_API_KEY,
       vultr: process.env.VULTR_API_KEY,
+      groq: process.env.GROQ_API_KEY,
     }
 
     return NextResponse.json({

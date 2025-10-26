@@ -7,6 +7,7 @@ export const env = {
   XAI_API_KEY: process.env.XAI_API_KEY!,
   OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY!,
   VULTR_API_KEY: process.env.VULTR_API_KEY!,
+  GROQ_API_KEY: process.env.GROQ_API_KEY!,
 }
 
 export function createEnvWithUserKeys(
@@ -22,5 +23,6 @@ export function createEnvWithUserKeys(
     XAI_API_KEY: userKeys.xai || env.XAI_API_KEY,
     OPENROUTER_API_KEY: userKeys.openrouter || env.OPENROUTER_API_KEY,
     VULTR_API_KEY: userKeys.vultr || env.VULTR_API_KEY,
+    GROQ_API_KEY: userKeys.groq || env.GROQ_API_KEY,
   }
 }

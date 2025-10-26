@@ -48,6 +48,7 @@ export async function getEffectiveApiKey(
     xai: env.XAI_API_KEY,
     openrouter: env.OPENROUTER_API_KEY,
     vultr: env.VULTR_API_KEY,
+    groq: env.GROQ_API_KEY,
   }
 
   return envKeyMap[provider] || null
